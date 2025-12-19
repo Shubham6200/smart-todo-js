@@ -1,0 +1,103 @@
+const taskInput = document.getElementById('taskInput');
+const addTaskButton = document.getElementById('addTaskButton');
+const tasklist = document.getElementById('task-list');
+
+let tasks = [];
+
+let currentFilter = "all";
+
+document.querySelector(".filters").addEventListener("click", (e) => {
+  if (e.target.tagName === "BUTTON") {
+    currentFilter = e.target.dataset.filter;
+    renderTasks();
+  }
+});
+
+addTaskButton.addEventListener("click", () => {
+    const taskText = taskInput.value.trim();
+
+    if (taskText === "") return;
+
+    const task = {
+        id: Date.now(),
+        text: taskText,
+        completed: false
+    };
+
+    tasks.push(task);
+    saveToLocalStorage();
+    renderTasks();
+    taskInput.value = "";
+})
+
+function renderTasks() {
+    tasklist.innerHTML = "";
+
+    let filteredTasks = tasks;
+
+  if (currentFilter === "active") {
+    filteredTasks = tasks.filter(t => !t.completed);
+  }
+  if (currentFilter === "completed") {
+    filteredTasks = tasks.filter(t => t.completed);
+  }
+
+    filteredTasks.forEach(task => {
+        const li = document.createElement("li");
+
+        li.innerHTML = `
+            <input type="checkbox" ${task.completed ? "checked" : ""} />
+            <span style="text-decoration:${task.completed ? "line-through" : "none"}">
+                ${task.text}
+            </span>
+            <button data-id="${task.id}">x</button>
+        `;
+
+        tasklist.appendChild(li);
+    });
+}
+
+tasklist.addEventListener("click", (e) => {
+    const id = e.target.dataset.id;
+
+    if (e.target.tagName === "BUTTON") {
+        tasks = tasks.filter(task => task.id != id);
+        saveToLocalStorage();
+        renderTasks();
+    }
+});
+
+tasklist.addEventListener("change", (e) => {
+    if (e.target.type === "checkbox") {
+      const index = [...tasklist.children].indexOf(e.target.parentElement);
+      tasks[index].completed = e.target.checked;
+      saveToLocalStorage();
+      renderTasks();
+    }
+  });
+
+
+function saveToLocalStorage() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+  
+document.addEventListener("DOMContentLoaded", () => {
+    // Load tasks from localStorage and render them
+    const storedTasks = JSON.parse(localStorage.getItem("tasks")) || [];
+    tasks = storedTasks;
+    renderTasks();
+});
+
+tasklist.addEventListener("dblclick", (e) => {
+    if (e.target.tagName === "SPAN") {
+      const index = [...tasklist.children].indexOf(e.target.parentElement);
+      const newText = prompt("Edit task", tasks[index].text);
+  
+      if (newText) {
+        tasks[index].text = newText;
+        saveToLocalStorage();
+        renderTasks();
+      }
+    }
+  });
+  
