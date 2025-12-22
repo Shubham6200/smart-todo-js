@@ -55,7 +55,7 @@ function renderTasks() {
         li.innerHTML = `
             <div>
                 <input class="checkbox" type="checkbox" data-id="${task.id}" ${task.completed ? "checked" : ""} />
-                <span style="text-decoration:${task.completed ? "line-through" : "none"}">
+                <span data-id="${task.id}" style="text-decoration:${task.completed ? "line-through" : "none"}">
                     ${task.text}
                 </span>
             </div>
@@ -107,9 +107,12 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 tasklist.addEventListener("dblclick", (e) => {
+    console.log("double click detected");
     if (e.target.tagName === "SPAN") {
-      const index = [...tasklist.children].indexOf(e.target.parentElement);
+      const id = Number(e.target.dataset.id);
+      const index = tasks.findIndex(task => task.id === id);
       const newText = prompt("Edit task", tasks[index].text);
+      
   
       if (newText) {
         tasks[index].text = newText;
