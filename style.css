@@ -81,6 +81,11 @@
   .filters button:hover {
     background: #e2e8f0;
   }
+
+  .filters button.active {
+    background: #667eea;
+    color: white;
+  }
   
   /* Task List */
   #taskList {

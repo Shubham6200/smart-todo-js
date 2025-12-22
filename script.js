@@ -8,6 +8,13 @@ let currentFilter = "all";
 
 document.querySelector(".filters").addEventListener("click", (e) => {
   if (e.target.tagName === "BUTTON") {
+    // Remove the 'active' class from all buttons
+    document.querySelectorAll(".filters button").forEach(button => {
+        button.classList.remove("active");
+      });
+  
+      // Add the 'active' class to the clicked button
+      e.target.classList.add("active");
     currentFilter = e.target.dataset.filter;
     renderTasks();
   }
