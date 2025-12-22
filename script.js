@@ -54,7 +54,7 @@ function renderTasks() {
         li.classList.add("task-item");
         li.innerHTML = `
             <div>
-                <input class="checkbox" type="checkbox" ${task.completed ? "checked" : ""} />
+                <input class="checkbox" type="checkbox" data-id="${task.id}" ${task.completed ? "checked" : ""} />
                 <span style="text-decoration:${task.completed ? "line-through" : "none"}">
                     ${task.text}
                 </span>
@@ -78,8 +78,17 @@ tasklist.addEventListener("click", (e) => {
 
 tasklist.addEventListener("change", (e) => {
     if (e.target.type === "checkbox") {
-      const index = [...tasklist.children].indexOf(e.target.parentElement);
-      tasks[index].completed = e.target.checked;
+      const id = Number(e.target.dataset.id);
+  
+      tasks = tasks.map(task => {
+        if (task.id === id) {
+          return { ...task, completed: e.target.checked };
+        } else {
+          return task;  
+        }
+    }
+      );
+  
       saveToLocalStorage();
       renderTasks();
     }
