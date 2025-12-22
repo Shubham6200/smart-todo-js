@@ -1,0 +1,152 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  /* App Container */
+  .app {
+    background: #ffffff;
+    width: 380px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  }
+  
+  .app h2 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #333;
+  }
+  
+  /* Input Section */
+  .input-box {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+  }
+  
+  .input-box input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    outline: none;
+  }
+  
+  .input-box input:focus {
+    border-color: #667eea;
+  }
+  
+  .input-box button {
+    padding: 10px 14px;
+    border: none;
+    background: #667eea;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  
+  .input-box button:hover {
+    background: #5a67d8;
+  }
+  
+  /* Filters */
+  .filters {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+  }
+  
+  .filters button {
+    flex: 1;
+    margin: 0 3px;
+    padding: 6px;
+    font-size: 13px;
+    border: none;
+    background: #edf2f7;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  
+  .filters button:hover {
+    background: #e2e8f0;
+  }
+  
+  /* Task List */
+  #taskList {
+    list-style: none;
+    max-height: 300px;
+    overflow-y: auto;
+  }
+  
+  #taskList li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px;
+    border-bottom: 1px solid #eee;
+  }
+  
+  #taskList li:last-child {
+    border-bottom: none;
+  }
+  
+  #taskList input[type="checkbox"] {
+    cursor: pointer;
+  }
+  
+  #taskList span {
+    flex: 1;
+    font-size: 14px;
+    color: #333;
+  }
+  
+  #taskList button {
+    border: none;
+    background: #ff6b6b;
+    color: white;
+    border-radius: 4px;
+    padding: 4px 8px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  
+  #taskList button:hover {
+    background: #e53e3e;
+  }
+
+  .task-item{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 6px;
+    border-bottom: 1px solid #eee;
+  }
+
+  .remove {
+    border: none;
+    background: #ff6b6b;
+    color: white;
+    border-radius: 4px;
+    padding: 4px 8px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  .checkbox {
+    cursor: pointer;
+    padding:  4px 8px;
+    font-size: 12px;
+  }
+
+  

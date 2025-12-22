@@ -44,13 +44,15 @@ function renderTasks() {
 
     filteredTasks.forEach(task => {
         const li = document.createElement("li");
-
+        li.classList.add("task-item");
         li.innerHTML = `
-            <input type="checkbox" ${task.completed ? "checked" : ""} />
-            <span style="text-decoration:${task.completed ? "line-through" : "none"}">
-                ${task.text}
-            </span>
-            <button data-id="${task.id}">x</button>
+            <div>
+                <input class="checkbox" type="checkbox" ${task.completed ? "checked" : ""} />
+                <span style="text-decoration:${task.completed ? "line-through" : "none"}">
+                    ${task.text}
+                </span>
+            </div>
+            <button class="remove" data-id="${task.id}">x</button>
         `;
 
         tasklist.appendChild(li);
